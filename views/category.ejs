@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<div class="container mt-4">
+    <h2 class="mb-3"><%= category %> Products</h2>
+    <div class="row">
+        <% products.forEach(product => { %>
+            <div class="col-md-3">
+                <div class="card mb-4 shadow-sm product-card">
+                    <a href="/products/<%= product._id %>">
+                        <img src="<%= product.image %>" class="card-img-top" alt="<%= product.name %>">
+                    </a>
+                    <div class="card-body">
+                        <h5><%= product.name %></h5>
+                        <p><%= product.description.substring(0, 50) %>...</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <form action="/cart/add/<%= product._id %>" method="POST" class="d-inline">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <button class="btn btn-sm btn-primary">Add to Cart</button>
+                            </form>
+                            <form action="/buy/<%= product._id %>" method="POST" class="d-inline">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <button class="btn btn-sm btn-success">Buy Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>
+<%- include('partials/footer') %>
